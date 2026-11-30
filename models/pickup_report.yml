@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: top_pickup_zones_dbt
+    columns:
+      - name: pickup_zone_id
+        data_tests:
+          - unique
+      - name: pickup_area
+        data_tests:
+          - not_null
+          
