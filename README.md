@@ -42,3 +42,19 @@ Output: `data/top_pickup_zones.csv`
 - When started manually, the Cloud Run job runs the Python pipeline and uploads its CSV to the reports bucket.
 
 The Cloud Run CSV and BigQuery view both ranked East Harlem North first, with 12,141 trips.
+
+## Refresh the BigQuery reports
+
+In Google Cloud Shell, open the repo and activate the dbt environment.
+With the BigQuery profile configured, run:
+
+```bash
+bash run_warehouse.sh
+```
+
+The script reloads January and February 2024 green taxi trips and the
+zone lookup from Cloud Storage. Each load replaces its target table,
+so reruns do not add duplicate rows.
+
+dbt builds two views and runs three data checks. The monthly view
+shows the five busiest pickup zones for each source month.
