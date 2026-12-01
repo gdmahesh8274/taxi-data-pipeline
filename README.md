@@ -58,3 +58,24 @@ so reruns do not add duplicate rows.
 
 dbt builds two views and runs three data checks. The monthly view
 shows the five busiest pickup zones for each source month.
+
+## Run the full cloud workflow
+
+From the repository folder in Google Cloud Shell, with the dbt environment
+active and the BigQuery profile configured, run:
+
+```bash
+bash run_cloud_workflow.sh
+```
+
+The script refreshes the January and February 2024 source tables in BigQuery,
+builds two dbt views, and runs three data checks. If those pass, it starts
+the Cloud Run job, which saves a fresh January CSV to Cloud Storage.
+
+## Verified results
+
+- BigQuery loaded 56,551 January records and 53,577 February records.
+- The dbt monthly report returned five pickup zones per month.
+- East Harlem North ranked first in January with 12,141 trips.
+- The downloaded Cloud Run CSV matched the January BigQuery report.
+
